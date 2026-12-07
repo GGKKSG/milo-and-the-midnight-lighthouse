@@ -1,0 +1,50 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #10131f; font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; }
+#frame { max-width: 1280px; margin: 0 auto; background: #1b2138; color: #f4efe4; display: flex; flex-direction: column; min-height: 100vh; }
+#topbar { display: flex; align-items: center; gap: 14px; padding: 8px 14px; background: #141a2e; border-bottom: 3px solid #e0a32e; flex-wrap: wrap; }
+#title { font-weight: 800; font-size: 19px; letter-spacing: .3px; }
+#objective { flex: 1; color: #ffd76a; font-size: 14.5px; }
+#topbar button { background: #26324f; color: #f4efe4; border: 2px solid #46598a; border-radius: 9px; padding: 5px 11px; cursor: pointer; font-size: 14px; }
+#topbar button:hover { background: #33456e; }
+
+#stage { position: relative; width: 100%; aspect-ratio: 2 / 1; max-height: 640px; overflow: hidden; background: #223; user-select: none; }
+.scene { position: absolute; inset: 0; display: none; }
+.scene.active { display: block; }
+.scene .art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hidden { display: none !important; }
+
+.hotspot { position: absolute; transform: translate(-50%, -50%); background: none; border: none; cursor: pointer; padding: 14px; z-index: 5; }
+.hotspot .dot { display: block; width: 20px; height: 20px; margin: 0 auto; border-radius: 50%; background: #ffd76a; border: 3px solid #fff3c4; box-shadow: 0 0 0 4px rgba(255,215,106,.35), 0 0 16px 4px rgba(255,215,106,.55); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+.hotspot .tag { display: block; margin-top: 5px; background: rgba(16,20,38,.82); color: #ffe9ad; font-size: 13.5px; font-weight: 700; padding: 3px 9px; border-radius: 20px; border: 1.5px solid rgba(255,215,106,.7); white-space: nowrap; }
+.hotspot:hover .tag, .hotspot:focus-visible .tag { background: #e0a32e; color: #221a08; }
+.hotspot:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 12px; }
+.hotspot.used .dot { background: #9fe8a9; box-shadow: 0 0 0 4px rgba(120,230,140,.3), 0 0 12px 3px rgba(120,230,140,.45); }
+
+#milo { position: absolute; width: 92px; z-index: 6; left: 30%; bottom: 4%; transition: left .55s ease-in-out; pointer-events: none; filter: drop-shadow(0 4px 4px rgba(0,0,0,.3)); }
+#milo svg { width: 100%; display: block; }
+
+#toast { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: #ffd76a; color: #33270a; font-weight: 800; padding: 8px 18px; border-radius: 24px; z-index: 9; box-shadow: 0 4px 14px rgba(0,0,0,.4); font-size: 15.5px; }
+
+#ending { position: absolute; inset: 0; background: rgba(10,14,30,.45); display: flex; align-items: center; justify-content: center; z-index: 10; }
+.endingCard { background: #fff8e6; color: #2b2110; border: 4px solid #e0a32e; border-radius: 18px; padding: 24px 30px; max-width: 520px; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.5); font-size: 16.5px; }
+.endingStar { font-size: 24px; font-weight: 900; color: #b57708; margin-bottom: 8px; }
+.endingCard button { background: #c93b3b; color: #fff; border: none; font-size: 16px; font-weight: 700; padding: 9px 22px; border-radius: 10px; cursor: pointer; }
+.endingCard button:hover { background: #a02c2c; }
+
+#dialogue { position: relative; background: #fff8e6; color: #2b2110; border-top: 4px solid #e0a32e; min-height: 86px; padding: 10px 18px 12px 130px; cursor: pointer; }
+#speaker { position: absolute; left: 16px; top: 12px; background: #c93b3b; color: #fff; font-weight: 800; padding: 4px 12px; border-radius: 8px; font-size: 15px; max-width: 104px; text-align: center; }
+#line { font-size: 18.5px; line-height: 1.45; font-family: Georgia, "Times New Roman", serif; }
+#nextHint { position: absolute; right: 14px; bottom: 8px; color: #b57708; font-size: 13px; font-weight: 700; animation: pulse 1.6s infinite; }
+
+#inventoryBar { display: flex; align-items: center; gap: 14px; background: #141a2e; padding: 9px 14px; border-top: 3px solid #46598a; flex-wrap: wrap; }
+#invLabel { font-weight: 800; font-size: 15px; }
+#invLabel small { font-weight: 400; color: #aab4cc; }
+#inventory { display: flex; gap: 10px; flex-wrap: wrap; }
+.item { display: flex; flex-direction: column; align-items: center; gap: 1px; background: #26324f; border: 3px solid #46598a; color: #f4efe4; border-radius: 12px; padding: 7px 12px 5px; cursor: pointer; min-width: 86px; }
+.item .icon { font-size: 27px; line-height: 1.15; }
+.item .name { font-size: 12.5px; font-weight: 700; }
+.item:hover { border-color: #ffd76a; }
+.item.selected { border-color: #ffd76a; background: #6b5312; box-shadow: 0 0 12px rgba(255,215,106,.65); }
+.item:focus-visible { outline: 3px solid #fff; }
+#selectedLabel { color: #ffd76a; font-size: 14px; font-weight: 700; }

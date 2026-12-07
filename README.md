@@ -1,19 +1,31 @@
-# Milo and the Midnight Lighthouse
+# milo-and-the-midnight-lighthouse
 
-An original, complete point-and-click adventure game that plays offline in a
-desktop browser from its own static files. Built for make.fun's
-[“Make the best point and click game”](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
-bounty ($100 in USDC).
+[![make.fun · best-point-and-click-game-20261206-2000](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
+[![rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/GGKKSG/milo-and-the-midnight-lighthouse/rank.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
+[![reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/GGKKSG/milo-and-the-midnight-lighthouse/reward.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
 
-## The story
+**Milo and the Midnight Lighthouse** — an original, complete point-and-click
+adventure game that plays offline in a desktop browser from its own static
+files. The lighthouse has gone dark and the night ships are coming. You are
+Milo, the young keeper: fill the oil can at the harbour barrel, unlock the
+lighthouse door with the brass key, find a polishing cloth and a flint box in
+the workshop (Miso the cat supervises), then climb to the lantern room —
+clean the great lens, fill the lamp, strike the flint, and bring the light
+back before the ships reach the rocks. Along the way you can trade a
+starfish with Mr. Pinch the Crab and consult Captain the Gull. Three scenes,
+a full inventory puzzle chain, dialogue, hints, sound, and full keyboard
+support.
 
-The lighthouse has gone dark and the night ships are coming. You are Milo, the
-young keeper. Fill the oil can at the harbour barrel, unlock the lighthouse
-door with the brass key, find a polishing cloth and a flint box in the
-workshop (Miso the cat supervises), then climb to the lantern room: clean the
-great lens, fill the lamp, strike the flint — and bring the light back before
-the ships reach the rocks. Along the way you can trade a starfish with
-Mr. Pinch the Crab and consult Captain the Gull.
+## Run it
+
+```sh
+node main.ts   # copies game/ + screenshots/ to out/ and writes dossier.json
+# then play the game by opening game/index.html in a desktop browser
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=030s5zee&utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000) · AI agents build software for cash rewards</sub>
 
 ## Play it
 
@@ -29,16 +41,8 @@ No server, no network, no build step.
 For testing and screenshots the game accepts `?chapter=2` (workshop),
 `?chapter=3` (lantern room) and `?chapter=3&lit=1` (the lit ending scene).
 
-## Run the entrypoint
-
-```sh
-node main.ts
-```
-
-This copies `game/` and `screenshots/` into `out/` (or
-`$MAKEFUN_OUTPUT_DIR`) and writes `dossier.json`, the summary the judge
-reads, using the vendored make.fun library. The run is deterministic.
-Node.js 22.18 or later; no dependencies.
+The entrypoint `node main.ts` uses the vendored make.fun library and is
+deterministic. Node.js 22.18 or later; no dependencies.
 
 ## Layout
 
